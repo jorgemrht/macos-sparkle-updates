@@ -1,0 +1,32 @@
+{
+  "name": "macos-sparkle-updates",
+  "version": "1.0.0",
+  "description": "Integrates, releases, and validates secure Sparkle 2 updates for macOS apps distributed outside the Mac App Store.",
+  "author": {
+    "name": "Jorgemrht",
+    "url": "https://github.com/jorgemrht"
+  },
+  "homepage": "https://github.com/jorgemrht/macos-sparkle-updates",
+  "repository": "https://github.com/jorgemrht/macos-sparkle-updates",
+  "license": "MIT",
+  "keywords": ["sparkle", "macos", "updates", "notarization", "developer-id", "appcast"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "macOS Sparkle Updates",
+    "shortDescription": "Secure Sparkle 2 updates",
+    "longDescription": "Adds Sparkle 2 updates to any macOS app distributed outside the Mac App Store, then signs, notarizes, and publishes each release with an EdDSA-signed appcast and tests the update for real. Credentials stay in your Keychain and never go through the chat.",
+    "developerName": "Jorgemrht",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "websiteURL": "https://github.com/jorgemrht/macos-sparkle-updates",
+    "defaultPrompt": [
+      "Add Sparkle updates to this macOS app with a Check for Updates menu item.",
+      "Sign, notarize, and publish this release with a signed Sparkle appcast.",
+      "Audit this app's Sparkle setup and tell me what is missing or unsafe."
+    ],
+    "brandColor": "#D2462C",
+    "composerIcon": "./skills/macos-sparkle-updates/assets/icon-small.png",
+    "logo": "./skills/macos-sparkle-updates/assets/icon.png",
+    "termsOfServiceURL": "https://github.com/jorgemrht/macos-sparkle-updates/blob/main/LICENSE"
+  }
+}

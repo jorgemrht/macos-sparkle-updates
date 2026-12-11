@@ -1,0 +1,16 @@
+{
+  "name": "macos-sparkle-updates",
+  "version": "1.0.0",
+  "description": "Integrates, releases, and validates secure Sparkle 2 updates for macOS apps distributed outside the Mac App Store.",
+  "author": {
+    "name": "Jorgemrht"
+  },
+  "homepage": "https://github.com/jorgemrht/macos-sparkle-updates",
+  "repository": "https://github.com/jorgemrht/macos-sparkle-updates",
+  "license": "MIT",
+  "logo": "skills/macos-sparkle-updates/assets/icon.png",
+  "keywords": ["sparkle", "macos", "updates", "notarization", "developer-id", "appcast"],
+  "skills": [
+    "skills/macos-sparkle-updates"
+  ]
+}

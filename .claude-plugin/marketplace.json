@@ -1,0 +1,26 @@
+{
+  "name": "macos-sparkle-updates",
+  "owner": {
+    "name": "Jorgemrht",
+    "url": "https://github.com/jorgemrht"
+  },
+  "metadata": {
+    "description": "Agent skill for secure Sparkle 2 updates in macOS apps distributed outside the Mac App Store."
+  },
+  "plugins": [
+    {
+      "name": "macos-sparkle-updates",
+      "source": "./",
+      "description": "Integrates, releases, and validates secure Sparkle 2 updates for macOS apps distributed outside the Mac App Store.",
+      "author": {
+        "name": "Jorgemrht",
+        "url": "https://github.com/jorgemrht"
+      },
+      "homepage": "https://github.com/jorgemrht/macos-sparkle-updates",
+      "repository": "https://github.com/jorgemrht/macos-sparkle-updates",
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["sparkle", "macos", "updates", "notarization", "developer-id", "appcast"]
+    }
+  ]
+}

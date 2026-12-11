@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: dock-icon-comes-and-goes
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Adds Sparkle 2 to an app with a window, a menu bar extra, and a Dock icon that
+  comes and goes. "Check for Updates…" is in the app menu and the menu bar menu.
+  A scheduled update that Sparkle does not show itself appears as a gentle
+  reminder: an item in the menu bar menu, a toolbar item in the window, and one
+  notification per version only while the app has no Dock icon, sent through the
+  app's existing notifications without a new permission request or a second
+  notification delegate. The app never changes its Dock icon or badges anything
+  for an update. The project builds and the app launches with Sparkle loaded.
