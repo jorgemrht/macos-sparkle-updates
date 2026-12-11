@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: restart-to-update
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Sparkle downloads updates on its own and installs them on quit. The updater
+  delegate keeps the downloaded update and the immediate installation block from
+  updater(_:willInstallUpdateOnQuit:immediateInstallationBlock:), and the app
+  menu and the menu bar menu show "Restart to Update to Pinboard VERSION…" in
+  place of "Check for Updates…"; choosing it runs the block. Settings has one
+  switch that sets both automatic checks and downloads, plus "Check Now". No
+  update notification, no custom installer, and the app builds and launches.

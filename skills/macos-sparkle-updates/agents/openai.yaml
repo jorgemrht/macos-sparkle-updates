@@ -1,0 +1,7 @@
+interface:
+  display_name: "macOS Sparkle Updates"
+  short_description: "Ship signed and notarized Sparkle updates"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#D2462C"
+  default_prompt: "Use $macos-sparkle-updates to integrate or validate a secure Sparkle update workflow for this macOS app."

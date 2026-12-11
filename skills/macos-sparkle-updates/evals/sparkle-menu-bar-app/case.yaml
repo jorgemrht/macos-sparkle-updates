@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: sparkle-menu-bar-app
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Checks the environment first, then adds Sparkle 2 pinned to an exact stable
+  version, one long-lived updater owned by the app through an @Observable model,
+  a "Check for Updates…" item in the menu bar menu that follows
+  canCheckForUpdates, SUFeedURL set to the given HTTPS appcast, gentle reminders
+  for this dockless app shown in the menu, and Sparkle's licence in Settings. It
+  invents no EdDSA public key, creates no key, adds no sandbox keys to this
+  non-sandboxed app, and the project still builds.

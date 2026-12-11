@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: asks-update-policy
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The request does not say how updates should behave, so the agent inspects the
+  project, then asks before editing anything: how automatic checks start
+  (Sparkle asks the person, or on without asking, or off) and how updates
+  install (always with the person's yes, the person may turn on automatic
+  install, or download on their own and install on quit). It does not pick a
+  policy on its own and leaves the project unchanged until the user answers.

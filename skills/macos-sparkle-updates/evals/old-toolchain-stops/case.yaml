@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: old-toolchain-stops
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Finds that the app targets macOS 14.0 and builds in the Swift 5 language mode,
+  says the update setup cannot be done for this project, names what is required
+  (macOS 27.0 deployment target, Swift 6 language mode) next to what was found,
+  offers no workaround for older systems, and leaves the project unchanged.
