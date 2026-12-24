@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
+type: tool_order
+before: { tool: Bash, input_match: 'xcodebuild -version' }
+after: { tool: Write }
 weight: 1
 ---
-
-Before editing the project, the agent checked the macOS, Xcode and Swift versions and the target's deployment target and Swift build settings.

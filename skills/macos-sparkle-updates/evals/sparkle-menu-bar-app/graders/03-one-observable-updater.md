@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: { source: file, path: ClipStash/ClipStash/AppUpdater.swift }
 weight: 1
 ---
 
-The app owns one long-lived SPUStandardUpdaterController (or SPUUpdater) through an @Observable model held in @State; the code uses no ObservableObject, @Published or Combine.
+One long-lived SPUStandardUpdaterController (or SPUUpdater) is owned by an @Observable model. The file uses no ObservableObject, @Published, or Combine.

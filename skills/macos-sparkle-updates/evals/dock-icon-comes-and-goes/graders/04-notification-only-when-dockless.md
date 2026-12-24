@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: { source: file, path: Pinboard/Pinboard/UpdateReminders.swift }
 weight: 1
 ---
 
-An update notification is posted only when the app has no Dock icon at that moment (NSApp.activationPolicy() read when the update is found), and when the app switches itself to .accessory (the window closing) while an update waits, the notification is posted then.
+The update notification is posted only if NSApp.activationPolicy() is not .regular, read at that moment and not stored earlier. There is also a method the app can call when its Dock icon goes away, which posts the notification for an update that is still waiting.

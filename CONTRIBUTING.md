@@ -14,7 +14,7 @@ Open an issue before restructuring the skill or adding a new reference file, so 
 2. Edit the files in [`skills/macos-sparkle-updates/`](skills/macos-sparkle-updates).
 3. Validate the skill with [`skills-ref`](https://github.com/agentskills/agentskills/tree/main/skills-ref): `skills-ref validate skills/macos-sparkle-updates`.
 4. Try the change in at least one agent, for example by installing your branch into a scratch project with `npx skills add <path-to-your-clone> --skill macos-sparkle-updates`.
-5. Run the evals in [`skills/macos-sparkle-updates/evals/`](skills/macos-sparkle-updates/evals) from the skill's folder: `claude plugin eval . --allow-tools Write,Edit,Bash --scaffold`. They run the model for real, on your own account. If the change fixes a mistake the agent made, add a case that would have caught it.
+5. Run the evals in [`skills/macos-sparkle-updates/evals/`](skills/macos-sparkle-updates/evals) from the skill's folder: `claude plugin eval . --allow-tools Write,Edit,Bash --scaffold --judge-model sonnet --keep-temp`. They run the model for real, on your own account. Eval runs have no network and cannot build, so then check the projects they leave on your Mac: `evals/check-projects.sh DIR…`, with the folders the run printed as "kept". If the change fixes a mistake the agent made, add a case that would have caught it. A grader about code names the file it reads (`focus: { source: file, path: … }`): with `focus: trace` the judge only gets the first and last 12 messages, and the code is usually in between.
 6. Open a pull request that says what changed, why, and which official page supports it.
 
 ## What a change has to respect

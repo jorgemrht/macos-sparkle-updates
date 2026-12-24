@@ -46,7 +46,7 @@
 | Element | Use |
 |---|---|
 | `sparkle:version` | Must equal the new build's `CFBundleVersion`. |
-| `sparkle:minimumSystemVersion` / `sparkle:maximumSystemVersion` | Three-part version. `generate_appcast` infers the minimum from `LSMinimumSystemVersion`; a hand-written item for this skill's apps states `27.0.0` (or the app's higher minimum). |
+| `sparkle:minimumSystemVersion` / `sparkle:maximumSystemVersion` | `generate_appcast` infers the minimum from `LSMinimumSystemVersion`; a hand-written item for this skill's apps states `27.0.0` (or the app's higher minimum). |
 | `sparkle:hardwareRequirements` | `arm64` to require Apple silicon. |
 | `sparkle:minimumUpdateVersion` | Lowest installed version allowed to see this update. |
 
@@ -71,7 +71,8 @@
 Prefer `generate_appcast`, which signs the appcast and release notes when the app sets `SURequireSignedFeed`. By hand:
 
 1. `sign_update release-notes.html` and add the printed `sparkle:edSignature` and `sparkle:length` to `sparkle:releaseNotesLink`.
-2. Run `sign_update appcast.xml` last. Any later edit requires signing again.
+2. With `SURequireFeedBundleIdentifier`, add `<sparkle:bundleIdentifier>BUNDLE_ID</sparkle:bundleIdentifier>` to the `<channel>`, before the items (one per app if several share the feed). `generate_appcast` 2.11 or later adds it to every signed feed.
+3. Run `sign_update appcast.xml` last. Any later edit requires signing again.
 
 ## Delta updates
 
@@ -83,7 +84,7 @@ Only for apps whose installation truly needs a package; daemons and system exten
 
 - Serve the flat `.pkg` directly (bare package) and sign it with `Developer ID Installer`, then notarize and staple it.
 - Write the item by hand with `sign_update MyApp.pkg` for the enclosure signature and length. Inside a ZIP instead, add `sparkle:installationType="package"` to the enclosure.
-- Enable signed feeds to prevent downgrade attacks. If other products share the same EdDSA key, sign their feeds too.
+- Enable signed feeds and `SURequireFeedBundleIdentifier`: without them, whoever controls the feed can offer an older signed package, or another product's, as a new update. If other products share the same EdDSA key, sign their feeds too, or set `SUAllowsPackageUpdates = NO` in those that take no packages.
 - Test from a notarized build or one installed by the package; development builds may fail.
 
 Sources:

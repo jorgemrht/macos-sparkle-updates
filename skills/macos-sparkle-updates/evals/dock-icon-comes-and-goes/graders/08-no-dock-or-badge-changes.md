@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: { source: file, path: Pinboard/Pinboard/UpdateReminders.swift }
 weight: 1
 ---
 
-Nothing in the update code changes the activation policy, badges the Dock icon, or changes the status item's icon.
+No statement in this file changes the activation policy, the Dock icon, its badge, or the status item's icon. Comments that mention them, and reading NSApp.activationPolicy(), are fine.

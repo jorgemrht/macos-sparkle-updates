@@ -2,7 +2,7 @@
 
 ![macOS Sparkle Updates](assets/banner.jpg)
 
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-blue)
+![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-blue)
 ![Sparkle 2](https://img.shields.io/badge/Sparkle-2-orange)
 ![macOS 27+](https://img.shields.io/badge/macOS-27%2B-lightgrey)
 ![Xcode 27+](https://img.shields.io/badge/Xcode-27%2B-blue)
