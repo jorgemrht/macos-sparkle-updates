@@ -1,6 +1,6 @@
 {
   "name": "macos-sparkle-updates",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Integrates, releases, and validates secure Sparkle 2 updates for macOS apps distributed outside the Mac App Store.",
   "author": {
     "name": "Jorgemrht",

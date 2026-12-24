@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.0
+
+Checked on 24 December 2026 against Sparkle 2.11.1 (source, headers, tools, documentation, and security advisories) and Xcode 27.3 with Swift 6.4.4.
+
+### Changed
+- Sparkle 2.11.1 or later is now the minimum. 2.11 fixes a sandbox escape in sandboxed apps (GHSA-rw5q-p75w-q253) and 2.11.1 memory-safety errors when applying delta updates (GHSA-gp69-q8j4-86h7).
+- An app already pinned to an older Sparkle 2 no longer looks like a reason to stop: the skill says which security fixes it lacks and asks whether to raise the pin.
+- Signed feeds now come with `SURequireFeedBundleIdentifier`, as Sparkle recommends since 2.11, and the checks on the generated appcast include its `sparkle:bundleIdentifier`.
+- Changing EdDSA keys with `SUVerifyUpdateBeforeExtraction` on needs a DMG that is notarized and stapled, not only signed with Developer ID, as Sparkle's documentation now says.
+- `sparkle:minimumSystemVersion` no longer has to be a three-part version.
+- Security fixes are looked up in Sparkle's release notes and GitHub security advisories: its "Security and Reliability" page does not list every release.
+- The local test signs with a throwaway EdDSA key in a file (`--ed-key-file`), never with the real one.
+- The graders of the five long evals read the file or the reply they judge. Before, they read the whole session, of which the judge only gets the first and last messages, so it often never saw the code.
+
+### Added
+- The security keys new in Sparkle 2.11: `SURequireFeedBundleIdentifier`, `SUAllowsKeyRotationBeforeExtraction`, and `SUAllowsPackageUpdates`, with what each requires. The 1.0.0 entry below lists notes on the last two, but that version did not include them.
+- For updates that download on their own, a table of what returning `true` or `false` from `updater(_:willInstallUpdateOnQuit:immediateInstallationBlock:)` does, and that "Check Now" is disabled while "Restart to Update" is offered.
+- Local tests with automatic downloads on: quitting cancelled, and a tampered archive.
+- Sandboxed apps can only update the bundle that contains their copy of Sparkle (2.11).
+- `evals/check-projects.sh`, which builds and checks on your Mac the projects the evals leave behind: eval runs have no network and cannot build.
+- What to do when `xcodebuild` waits for a Keychain dialog while it downloads the Sparkle package.
+- Troubleshooting for an updater that does not start, a feed refused for its bundle identifier, a "Restart to Update" that does nothing, and a switch that stays on with downloads off.
+
+### Fixed
+- "Restart to Update" no longer hides critical updates: the delegate returns `false` for them, so they are offered at once, in Sparkle's alert or through the app's reminders.
+- The downloaded update and its installation block are forgotten when the update cycle ends, so the menu never offers one that can no longer be installed.
+- The single "Update automatically" switch now also turns downloads off: Sparkle ignores that change once checks are off, so downloads go off first.
+- When the EdDSA key does not exist yet, `SUPublicEDKey` is added as an empty string, which keeps Sparkle from starting. With the key missing, a signed app with an HTTPS feed starts and accepts updates on Apple's code signature alone. The checks before a release now include the key.
+- The update notification is withdrawn at launch once its version is installed, and opening an old one shows the app and does not check for updates.
+
 ## 1.0.0
 
 Checked in December 2026 against:

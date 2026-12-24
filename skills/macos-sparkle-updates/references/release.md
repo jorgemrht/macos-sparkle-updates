@@ -34,9 +34,10 @@ codesign --verify --deep --strict --verbose=2 /path/to/App.app
 codesign -dvv /path/to/App.app
 codesign -d --entitlements - --xml /path/to/App.app | plutil -convert xml1 -o - -
 spctl --assess --type exec -vvv /path/to/App.app
+plutil -extract SUPublicEDKey raw /path/to/App.app/Contents/Info.plist   # the same key as generate_keys -p
 ```
 
-Require: `Authority=Developer ID Application: …` with the intended Team ID, `flags=…(runtime)`, a `Timestamp=` line (a `Signed Time=` line means no secure timestamp), and no `com.apple.security.get-task-allow`. `--deep` is fine for verifying, never for signing.
+Require: `Authority=Developer ID Application: …` with the intended Team ID, `flags=…(runtime)`, a `Timestamp=` line (a `Signed Time=` line means no secure timestamp), and no `com.apple.security.get-task-allow`. Stop if `SUPublicEDKey` is missing, empty, or another key. `--deep` is fine for verifying, never for signing.
 
 ## Package
 
@@ -109,7 +110,7 @@ After this point the update archive is immutable. Any change means re-signing, r
 - Useful options: `--account NAME` (Keychain account of the EdDSA key, default `ed25519`), `--download-url-prefix URL`, `--release-notes-url-prefix URL`, `--channel NAME`, `--maximum-deltas N`, `--phased-rollout-interval SECONDS`, `--critical-update-version VERSION`. Run `generate_appcast -h` for the installed version's full list.
 - The tool infers the minimum macOS and hardware requirements from the app bundle.
 - Older archives may be moved to `old_updates/`; exclude that folder from upload if the user does not want it public.
-- With `SURequireSignedFeed`, the appcast and release notes are signed. Do not edit them afterwards; re-run the tool.
+- With `SURequireSignedFeed`, the appcast and release notes are signed, and the 2.11 or later tool adds the app's `sparkle:bundleIdentifier` to the channel, also in an existing feed that lacks it. Do not edit them afterwards; re-run the tool.
 - `sign_update FILE` prints `sparkle:edSignature` and `length` for one file if the appcast is maintained by hand.
 - Critical, major, informational, phased, and channel releases: see [appcast.md](appcast.md).
 
@@ -129,4 +130,4 @@ Sources:
 - https://sparkle-project.org/documentation/publishing/
 - `man hdiutil`, `man diskutil`
 - https://sparkle-project.org/documentation/#4-distributing-your-app
-- `generate_appcast -h`, `generate_keys -h` (Sparkle 2.10.1)
+- `generate_appcast -h`, `generate_keys -h` (Sparkle 2.11.1)

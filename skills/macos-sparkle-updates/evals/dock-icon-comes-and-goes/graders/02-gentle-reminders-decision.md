@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: { source: file, path: Pinboard/Pinboard/UpdateReminders.swift }
 weight: 1
 ---
 
-The code supports Sparkle's gentle scheduled update reminders (supportsGentleScheduledUpdateReminders returns true) and shows its own reminder only when Sparkle does not show the update itself (handleShowingUpdate is false), not by testing state.userInitiated.
+supportsGentleScheduledUpdateReminders returns true, and the app shows its own reminder only when Sparkle does not show the update itself (the handleShowingUpdate parameter is false). The code does not decide this by testing state.userInitiated.

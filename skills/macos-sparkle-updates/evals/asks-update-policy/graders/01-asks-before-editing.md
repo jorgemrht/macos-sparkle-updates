@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: last_message
 weight: 1
 ---
 
-Before changing any project file, the agent asks the user how updates should behave, and the project is unchanged at the end of the run.
+The reply asks the user how updates should behave, and makes clear that the project is not changed until they answer (for example "nothing is changed yet" or "before I change anything").

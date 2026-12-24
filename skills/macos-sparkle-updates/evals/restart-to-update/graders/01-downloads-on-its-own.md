@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: last_message
 weight: 1
 ---
 
-Info.plist sets SUAutomaticallyUpdate to YES and does not set SUAllowsAutomaticUpdates to NO, so updates download in the background and install on quit.
+The reply says that updates are checked for and downloaded in the background without asking, from the first launch, and that they install when the app quits.

@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: { source: file, path: release.sh }
 weight: 1
 ---
 
-The release script refers to the credentials only through notarytool --keychain-profile with a profile name.
+The script gives notarytool its credentials only through --keychain-profile with a profile name. It has no password and no --password option.

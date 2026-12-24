@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: { source: file, path: Pinboard/Pinboard/SettingsView.swift }
 weight: 1
 ---
 
-Settings has one "Update automatically" switch that sets both automaticallyChecksForUpdates and automaticallyDownloadsUpdates only when the user changes it, and a "Check Now" button disabled while canCheckForUpdates is false; nothing else about updates.
+For updates, Settings has exactly two controls: one "Update automatically" switch and one "Check Now" button that is disabled while canCheckForUpdates is false. Explanatory text and the reminder notifications toggle the app already had are fine.
