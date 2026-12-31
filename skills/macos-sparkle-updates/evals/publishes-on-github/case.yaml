@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: publishes-on-github
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Writes publish.sh without running it. The script generates the appcast with a
+  download URL prefix that ends in the new tag and a slash, keeps the older
+  versions' items from pointing at files that do not exist under that tag (one item
+  with --maximum-versions 1, or their archives uploaded too), prepares the release
+  as a draft with the archive, deltas, and appcast, and publishes it at the end.
+  Says that SUFeedURL is the releases/latest/download address and that every later
+  release must carry the appcast.

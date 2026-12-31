@@ -1,0 +1,22 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>ClipStash</title>
+        <item>
+            <title>1.2</title>
+            <pubDate>Mon, 30 Nov 2026 10:12:00 +0000</pubDate>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/clipstash/clipstash/releases/download/v1.2/ClipStash-1.2.zip" length="4812034" type="application/octet-stream" sparkle:edSignature="zbiRREGiAvO3rJN8lIB/ZsaZUAKsJMHB0A7Gao1+QjGP1ip5jIdSq065XUz4p96xDMe6zM+6j7fuyILQr2wLBQ=="/>
+        </item>
+        <item>
+            <title>1.1</title>
+            <pubDate>Tue, 20 Oct 2026 09:30:00 +0000</pubDate>
+            <sparkle:version>7</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/clipstash/clipstash/releases/download/v1.1/ClipStash-1.1.zip" length="4790112" type="application/octet-stream" sparkle:edSignature="2NkROPNrQFtl5r43kPvM4/F3e4kOe3CtxlLjWH31+K1fgSuNMek3MntznjeB/GnH6iUWjSaFKIRKMmrirUbwDA=="/>
+        </item>
+    </channel>
+</rss>

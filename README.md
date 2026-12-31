@@ -2,7 +2,7 @@
 
 ![macOS Sparkle Updates](assets/banner.jpg)
 
-![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-blue)
+![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-blue)
 ![Sparkle 2](https://img.shields.io/badge/Sparkle-2-orange)
 ![macOS 27+](https://img.shields.io/badge/macOS-27%2B-lightgrey)
 ![Xcode 27+](https://img.shields.io/badge/Xcode-27%2B-blue)
@@ -116,10 +116,11 @@ Clone this repository into `~/.cursor/plugins/local/macos-sparkle-updates`, then
 
 ### Publish a trustworthy appcast
 - EdDSA keys with `generate_keys`, and `generate_appcast` with release notes, deltas, beta channels, critical updates, and phased rollouts.
-- Checks that versions, sizes, signatures, and URLs match before anything goes live.
+- Hosting on your own server or on GitHub Releases, without breaking the addresses of older versions.
+- A script that checks a release as an installed app would, with the public key only: versions, sizes, signatures, addresses, notarization, and Gatekeeper, before uploading and again on the public address.
 
 ### Test the update for real
-- A local test before publishing: two builds, a local appcast on `localhost`, and tampered archives and feeds refused.
+- A script for the local test before publishing: it updates your app from one build to the next on your Mac with a throwaway key, and checks that tampered archives and feeds are refused.
 - Updating from an older signed and notarized build, the "no update available" case, and your automatic-update policy.
 
 ### Keep your secrets yours
@@ -140,14 +141,19 @@ skills/macos-sparkle-updates/
 ├── assets/
 │   ├── icon.png                 # Icon for Codex and the plugin listings
 │   └── icon-small.png           # Small icon for Codex
-├── evals/                       # Test cases for claude plugin eval, with a small sample Xcode project
-└── references/
-    ├── credentials.md           # notarytool Keychain profiles
-    ├── keys-and-security.md     # EdDSA key backup and rotation, CI signing, signed feeds
-    ├── sparkle-integration.md   # Package, Sparkle's licence, Info.plist keys, updater code, settings, menu bar apps, sandboxing, existing setups
-    ├── release.md               # Archive, verify, DMG or ZIP, notarize, staple, generate_appcast, publish
-    ├── appcast.md               # Critical, major, beta, and phased releases, release notes, deltas, .pkg updates
-    └── testing.md               # Local test before publishing, test plan, resetting state, troubleshooting
+├── evals/                       # Test cases for claude plugin eval, with small sample projects
+├── references/
+│   ├── sparkle-integration.md   # Package, Sparkle's licence, Info.plist keys, updater code, settings, sandboxing, existing setups
+│   ├── waiting-updates.md       # Reminders in menus and windows, the update notification, "Restart to Update"
+│   ├── credentials.md           # notarytool Keychain profiles
+│   ├── keys-and-security.md     # EdDSA key backup and rotation, CI signing, signed feeds
+│   ├── release.md               # Archive, check, DMG or ZIP, notarize, staple, generate_appcast, publish
+│   ├── github-releases.md       # Hosting the archives and the appcast on GitHub Releases
+│   ├── appcast.md               # Critical, major, beta, and phased releases, release notes, deltas, .pkg updates
+│   └── testing.md               # Local test, release test, resetting state, troubleshooting
+└── scripts/
+    ├── local-test.sh            # Updates build N to N+1 on this Mac, and refuses tampered updates
+    └── verify-release.swift     # Checks a release with the public key only, before and after publishing
 ```
 
 The plugin manifests for Claude Code, Codex, and Cursor live in `.claude-plugin/`, `.codex-plugin/`, and `.cursor-plugin/`, and the Codex marketplace in `.agents/plugins/marketplace.json`.
