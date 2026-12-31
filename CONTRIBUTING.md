@@ -15,7 +15,8 @@ Open an issue before restructuring the skill or adding a new reference file, so 
 3. Validate the skill with [`skills-ref`](https://github.com/agentskills/agentskills/tree/main/skills-ref): `skills-ref validate skills/macos-sparkle-updates`.
 4. Try the change in at least one agent, for example by installing your branch into a scratch project with `npx skills add <path-to-your-clone> --skill macos-sparkle-updates`.
 5. Run the evals in [`skills/macos-sparkle-updates/evals/`](skills/macos-sparkle-updates/evals) from the skill's folder: `claude plugin eval . --allow-tools Write,Edit,Bash --scaffold --judge-model sonnet --keep-temp`. They run the model for real, on your own account. Eval runs have no network and cannot build, so then check the projects they leave on your Mac: `evals/check-projects.sh DIR…`, with the folders the run printed as "kept". If the change fixes a mistake the agent made, add a case that would have caught it. A grader about code names the file it reads (`focus: { source: file, path: … }`): with `focus: trace` the judge only gets the first and last 12 messages, and the code is usually in between.
-6. Open a pull request that says what changed, why, and which official page supports it.
+6. If you change a script in [`skills/macos-sparkle-updates/scripts/`](skills/macos-sparkle-updates/scripts), run it on your Mac against a real app, with updates that must pass and updates that must fail.
+7. Open a pull request that says what changed, why, and which official page supports it.
 
 ## What a change has to respect
 
@@ -25,7 +26,7 @@ Open an issue before restructuring the skill or adding a new reference file, so 
 - Every fact about Sparkle, Apple signing, or notarization comes from the current official documentation. Cite it in the pull request.
 - Keep the security rules: no secret ever goes into chat, source, scripts, command arguments, or logs, and no key or certificate is created or replaced without the user's approval.
 - Use one term per concept across all files, and write in English.
-- Update [CHANGELOG.md](CHANGELOG.md), the `metadata.version` in `SKILL.md`, and the `version` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.cursor-plugin/plugin.json` when a change is released. Check the plugin with `claude plugin validate .`.
+- Update [CHANGELOG.md](CHANGELOG.md), the `metadata.version` in `SKILL.md`, and the `version` in `.claude-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `plugin.json` (Grok Build), and `.codex-plugin/plugin.json` when a change is released. Check the plugins with `claude plugin validate .` and `agy plugin validate .`.
 
 ## License
 

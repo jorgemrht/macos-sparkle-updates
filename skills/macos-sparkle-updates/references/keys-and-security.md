@@ -35,7 +35,8 @@ Notarize in CI with an App Store Connect API key stored as a secret, written to 
 ## Transport and dependencies
 
 - HTTPS for the feed, archives, and release notes (App Transport Security blocks HTTP).
-- Use Sparkle's latest stable release, 2.11.1 or later, never a beta or pre-release. Its GitHub security advisories list the versions each vulnerability affects.
+- Use Sparkle's latest stable release, 2.11.2 or later, never a beta. Its GitHub security advisories list the versions each vulnerability affects.
+- Sign every release with Developer ID. In an app without a Team ID (ad-hoc signed or unsigned), Sparkle's installer cannot tell which process talks to it. 2.11.2 fixes the attack that this allowed (GHSA-x8vx-9cjg-vr2f), with one limit: an app updated with administrator rights must be in a folder that only administrators can change, such as `/Applications`.
 - Report Sparkle security problems through its GitHub Security tab, not public issues.
 
 Sources:

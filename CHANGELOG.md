@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.2.0
+
+Checked on 31 December 2026 against Sparkle 2.11.2 (source, headers, tools, documentation, and security advisories), GitHub's documentation, and Xcode 27.3 with Swift 6.4.4.
+
+### Changed
+- Sparkle 2.11.2 or later is now the minimum. It fixes a local privilege escalation to root in the installer of apps whose Sparkle helpers have no Team ID (GHSA-x8vx-9cjg-vr2f). It changes no key or API.
+- `SKILL.md` is 30% shorter. Reminders, the update notification, and "Restart to Update" have their own reference, read only by the apps that need them.
+- The local test is now a script instead of a list of manual steps.
+- Disk images are made with `diskutil image create`: macOS 27 marks `hdiutil create` as deprecated.
+- New icon and banner, in the same style as the author's other skills, which the README now links.
+
+### Added
+- `scripts/verify-release.swift` checks a release as an installed app would, with the public key only: size and EdDSA signature of the archive, deltas, and feed, versions, Apple signature, Team ID, notarization ticket, Gatekeeper, and that the older releases in the feed are still served. It runs on the files before uploading and on the public address afterwards.
+- `scripts/local-test.sh` updates build N to N+1 on this Mac with a throwaway key and a feed on `localhost`, checks that a tampered archive and feed are refused, and puts the app's settings back. It refuses builds signed with Developer ID.
+- Hosting on GitHub Releases: the addresses to use, publishing from a draft, and the traps (older versions whose address changes, beta channels, file names with spaces, immutable releases).
+- An example for apps that already use notifications: the app keeps its own delegate, which passes on the response to the update notification.
+- Sparkle's keys set as `INFOPLIST_KEY_…` build settings never reach the app, and Xcode gives no warning: they need a property list.
+- `syspolicy_check` before submitting to Apple and after stapling.
+- An eval for a release published on GitHub.
+- Plugins for Antigravity (`.antigravity-plugin/plugin.json`) and Grok Build (`plugin.json`, in the Agent Plugins open format).
+
+### Fixed
+- `generate_appcast` options such as `--channel` and `--critical-update-version` apply only to items it creates. The skill now says that they do nothing to a version already in the appcast, and how to change one.
+- Gatekeeper is checked after notarizing and stapling. Before that, it rejects every Developer ID app.
+- In an app that runs from a read-only or translocated path, only scheduled checks stay silent: "Check for Updates…" does tell the person.
+- When Sparkle's releases page cannot be reached, the steps given to the user name 2.11.2 instead of leaving a placeholder.
+
+### Removed
+- The Cursor plugin manifest (`.cursor-plugin/plugin.json`). Cursor is now the Grok Build app, which reads `plugin.json`.
+
 ## 1.1.0
 
 Checked on 24 December 2026 against Sparkle 2.11.1 (source, headers, tools, documentation, and security advisories) and Xcode 27.3 with Swift 6.4.4.

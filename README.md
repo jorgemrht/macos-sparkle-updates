@@ -2,7 +2,7 @@
 
 ![macOS Sparkle Updates](assets/banner.jpg)
 
-![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-blue)
+![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-blue)
 ![Sparkle 2](https://img.shields.io/badge/Sparkle-2-orange)
 ![macOS 27+](https://img.shields.io/badge/macOS-27%2B-lightgrey)
 ![Xcode 27+](https://img.shields.io/badge/Xcode-27%2B-blue)
@@ -19,43 +19,33 @@ The skill takes your agent from "add a Check for Updates button" to a release yo
 - Teams adding Sparkle 2 for the first time, or auditing an existing Sparkle 2 setup.
 - Anyone whose release process is a list of manual steps they always get slightly wrong: signing, notarizing, stapling, and building the appcast.
 
+## My other skills
+
+They work on their own or together, and each one covers a different part of the same app:
+
+| | Skill | What it does |
+|---|---|---|
+| <img src="assets/skills/native-app-designer.png" width="44" alt=""> | **[Native App Designer](https://github.com/jorgemrht/native-app-designer)** | Designs the app: every screen and state, with native components, before any code |
+| <img src="assets/skills/apple-development.png" width="44" alt=""> | **[Apple Development](https://github.com/jorgemrht/jorgemrht-skills)** | Builds it: SwiftUI, concurrency, testing, accessibility, performance, and App Store review |
+| <img src="assets/skills/vapor-skills.png" width="44" alt=""> | **[Vapor Skills](https://github.com/jorgemrht/vapor-skills)** | Gives it a backend in Swift, with Vapor, PostgreSQL, and an API contract |
+
 ## How to Use This Skill
 
 ### Option A: Using skills.sh (recommended)
 
-Install the skill with a single command:
+One command installs the skill for Claude Code, Codex, Grok Build, and Antigravity:
 
 ```bash
-npx skills add jorgemrht/macos-sparkle-updates --skill macos-sparkle-updates
+npx skills add jorgemrht/macos-sparkle-updates --skill macos-sparkle-updates -a claude-code codex grok antigravity
 ```
 
-The installer asks which agents to install for (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, and more) and whether to install for the current project or for your user with `-g`.
+Leave out `-a` to choose other agents, and add `-g` to install it for your user instead of the current project.
 
 Then use the skill in your agent, for example:
 
 > Use the macOS Sparkle Updates skill to add update checks to this app
 
-### Option B: ChatGPT & Codex
-
-Install for Codex with the skills CLI:
-
-```bash
-npx skills add jorgemrht/macos-sparkle-updates --skill macos-sparkle-updates -a codex -g
-```
-
-Then, in the Codex CLI or IDE extension, type `$macos-sparkle-updates` followed by your request, or pick it from `/skills`:
-
-> `$macos-sparkle-updates Prepare and validate a signed, notarized release and its appcast`
-
-You can also add this repository as a Codex plugin marketplace and install the plugin from it:
-
-```bash
-codex plugin marketplace add jorgemrht/macos-sparkle-updates
-```
-
-The plugin manifest is in `.codex-plugin/plugin.json`.
-
-### Option C: Claude Code Plugin
+### Option B: Claude Code Plugin
 
 #### Personal Usage
 
@@ -95,9 +85,51 @@ To offer the skill to everyone working in a repository, add this to the reposito
 
 When team members open the project, Claude Code prompts them to install it.
 
-### Option D: Cursor Plugin
+### Option C: Antigravity Plugin
 
-Clone this repository into `~/.cursor/plugins/local/macos-sparkle-updates`, then reload the window. The plugin manifest is in `.cursor-plugin/plugin.json`.
+```bash
+agy plugin install https://github.com/jorgemrht/macos-sparkle-updates
+```
+
+The plugin manifest is in `.antigravity-plugin/plugin.json`.
+
+### Option D: Grok Build Plugin
+
+In the terminal:
+
+```bash
+grok plugin install jorgemrht/macos-sparkle-updates --trust
+```
+
+Without `--trust`, Grok shows what it would install and stops.
+
+In the Grok Build app (formerly Cursor), clone this repository into the app's local plugins folder, which keeps its old name, then run **Developer: Reload Window**:
+
+```bash
+git clone https://github.com/jorgemrht/macos-sparkle-updates.git ~/.cursor/plugins/local/macos-sparkle-updates
+```
+
+The plugin manifest is `plugin.json`, in the [Agent Plugins](https://agent-plugins.org) open format.
+
+### Option E: ChatGPT & Codex
+
+Install for Codex with the skills CLI:
+
+```bash
+npx skills add jorgemrht/macos-sparkle-updates --skill macos-sparkle-updates -a codex -g
+```
+
+Then, in the Codex CLI or IDE extension, type `$macos-sparkle-updates` followed by your request, or pick it from `/skills`:
+
+> `$macos-sparkle-updates Prepare and validate a signed, notarized release and its appcast`
+
+You can also add this repository as a Codex plugin marketplace and install the plugin from it:
+
+```bash
+codex plugin marketplace add jorgemrht/macos-sparkle-updates
+```
+
+The plugin manifest is in `.codex-plugin/plugin.json`.
 
 **How to verify:** ask your agent to audit your app's update setup. It should start by inspecting the project and showing a preflight table of what it found and what is missing, before changing anything.
 
@@ -116,10 +148,11 @@ Clone this repository into `~/.cursor/plugins/local/macos-sparkle-updates`, then
 
 ### Publish a trustworthy appcast
 - EdDSA keys with `generate_keys`, and `generate_appcast` with release notes, deltas, beta channels, critical updates, and phased rollouts.
-- Checks that versions, sizes, signatures, and URLs match before anything goes live.
+- Hosting on your own server or on GitHub Releases, without breaking the addresses of older versions.
+- A script that checks a release as an installed app would, with the public key only: versions, sizes, signatures, addresses, notarization, and Gatekeeper, before uploading and again on the public address.
 
 ### Test the update for real
-- A local test before publishing: two builds, a local appcast on `localhost`, and tampered archives and feeds refused.
+- A script for the local test before publishing: it updates your app from one build to the next on your Mac with a throwaway key, and checks that tampered archives and feeds are refused.
 - Updating from an older signed and notarized build, the "no update available" case, and your automatic-update policy.
 
 ### Keep your secrets yours
@@ -140,17 +173,22 @@ skills/macos-sparkle-updates/
 ├── assets/
 │   ├── icon.png                 # Icon for Codex and the plugin listings
 │   └── icon-small.png           # Small icon for Codex
-├── evals/                       # Test cases for claude plugin eval, with a small sample Xcode project
-└── references/
-    ├── credentials.md           # notarytool Keychain profiles
-    ├── keys-and-security.md     # EdDSA key backup and rotation, CI signing, signed feeds
-    ├── sparkle-integration.md   # Package, Sparkle's licence, Info.plist keys, updater code, settings, menu bar apps, sandboxing, existing setups
-    ├── release.md               # Archive, verify, DMG or ZIP, notarize, staple, generate_appcast, publish
-    ├── appcast.md               # Critical, major, beta, and phased releases, release notes, deltas, .pkg updates
-    └── testing.md               # Local test before publishing, test plan, resetting state, troubleshooting
+├── evals/                       # Test cases for claude plugin eval, with small sample projects
+├── references/
+│   ├── sparkle-integration.md   # Package, Sparkle's licence, Info.plist keys, updater code, settings, sandboxing, existing setups
+│   ├── waiting-updates.md       # Reminders in menus and windows, the update notification, "Restart to Update"
+│   ├── credentials.md           # notarytool Keychain profiles
+│   ├── keys-and-security.md     # EdDSA key backup and rotation, CI signing, signed feeds
+│   ├── release.md               # Archive, check, DMG or ZIP, notarize, staple, generate_appcast, publish
+│   ├── github-releases.md       # Hosting the archives and the appcast on GitHub Releases
+│   ├── appcast.md               # Critical, major, beta, and phased releases, release notes, deltas, .pkg updates
+│   └── testing.md               # Local test, release test, resetting state, troubleshooting
+└── scripts/
+    ├── local-test.sh            # Updates build N to N+1 on this Mac, and refuses tampered updates
+    └── verify-release.swift     # Checks a release with the public key only, before and after publishing
 ```
 
-The plugin manifests for Claude Code, Codex, and Cursor live in `.claude-plugin/`, `.codex-plugin/`, and `.cursor-plugin/`, and the Codex marketplace in `.agents/plugins/marketplace.json`.
+The plugin manifests are in `.claude-plugin/` for Claude Code, `.antigravity-plugin/` for Antigravity, `plugin.json` for Grok Build, and `.codex-plugin/` for Codex, with its marketplace in `.agents/plugins/marketplace.json`.
 
 ## Contributing
 

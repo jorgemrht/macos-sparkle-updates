@@ -1,6 +1,6 @@
 # Appcast: release options and manual items
 
-`generate_appcast` writes most of this for you (see [release.md](release.md)). Use this file when a release needs more than a plain update, or when the appcast is maintained by hand.
+`generate_appcast` writes most of this for you (see [release.md](release.md#generate-the-appcast)). Use this file when a release needs more than a plain update, or when the appcast is maintained by hand.
 
 ## Contents
 
@@ -51,6 +51,8 @@
 | `sparkle:minimumUpdateVersion` | Lowest installed version allowed to see this update. |
 
 ## Release types
+
+The `generate_appcast` options below apply only to an item it creates in that run. To change a version that is already in the appcast, put back the appcast from before that version and generate it again with the option.
 
 - **Critical**: `<sparkle:criticalUpdate></sparkle:criticalUpdate>` (shown promptly, cannot be skipped). `<sparkle:criticalUpdate sparkle:version="1.2.4">` makes it critical only for versions below 1.2.4. `generate_appcast --critical-update-version`.
 - **Major or paid upgrade**: `<sparkle:minimumAutoupdateVersion>2.0</sparkle:minimumAutoupdateVersion>`: older versions always see the update alert instead of installing silently, and users may skip the major version. Add `sparkle:ignoreSkippedUpgradesBelowVersion` to re-offer a later release. `generate_appcast --major-version`.
