@@ -17,7 +17,7 @@ Reminders, the update notification, and "Restart to Update" are in [waiting-upda
 
 ## Add the framework
 
-- **Which version**: the latest stable release on Sparkle's GitHub releases page, 2.11.2 or later, never a beta. Security fixes are in the release notes and in its GitHub security advisories: the "Security and Reliability" page does not list every release.
+- **Which version**: the latest stable release on Sparkle's GitHub releases page, 2.11.2 or later, never a beta. If you cannot reach that page, use 2.11.2, stable on 31 December 2026, and tell the user to look for a newer one: never leave a placeholder in a command. Security fixes are in the release notes and in its GitHub security advisories: the "Security and Reliability" page does not list every release.
 - **Swift Package Manager** (preferred): link the `Sparkle` product only to the target that owns updates, and pin the exact version, so the build, the committed licence, and the tools match one release. Keep an existing pin unless the user agreed to raise it (see "Existing Sparkle setups"). Two routes:
   - **From the command line** (any project format, and the route for Xcode 27's JSON `project.xcproj`). Check the commands first with `--help`; `-P` can be left out when the folder holds only one project:
 

@@ -26,7 +26,7 @@ Open an issue before restructuring the skill or adding a new reference file, so 
 - Every fact about Sparkle, Apple signing, or notarization comes from the current official documentation. Cite it in the pull request.
 - Keep the security rules: no secret ever goes into chat, source, scripts, command arguments, or logs, and no key or certificate is created or replaced without the user's approval.
 - Use one term per concept across all files, and write in English.
-- Update [CHANGELOG.md](CHANGELOG.md), the `metadata.version` in `SKILL.md`, and the `version` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and `.cursor-plugin/plugin.json` when a change is released. Check the plugin with `claude plugin validate .`.
+- Update [CHANGELOG.md](CHANGELOG.md), the `metadata.version` in `SKILL.md`, and the `version` in `.claude-plugin/plugin.json`, `.antigravity-plugin/plugin.json`, `plugin.json` (Grok Build), and `.codex-plugin/plugin.json` when a change is released. Check the plugins with `claude plugin validate .` and `agy plugin validate .`.
 
 ## License
 

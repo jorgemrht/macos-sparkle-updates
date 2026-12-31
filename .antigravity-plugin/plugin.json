@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "macos-sparkle-updates",
+  "displayName": "macOS Sparkle Updates",
+  "version": "1.2.0",
+  "description": "Integrates, releases, and validates secure Sparkle 2 updates for macOS apps distributed outside the Mac App Store.",
+  "logo": "skills/macos-sparkle-updates/assets/icon.png",
+  "suggestedPrompts": [
+    "Add Sparkle updates to this macOS app with a Check for Updates menu item.",
+    "Sign, notarize, and publish this release with a signed Sparkle appcast.",
+    "Audit this app's Sparkle setup and tell me what is missing or unsafe."
+  ],
+  "author": {
+    "name": "Jorgemrht",
+    "url": "https://github.com/jorgemrht"
+  },
+  "homepage": "https://github.com/jorgemrht/macos-sparkle-updates",
+  "repository": "https://github.com/jorgemrht/macos-sparkle-updates",
+  "license": "MIT",
+  "keywords": ["sparkle", "macos", "updates", "notarization", "developer-id", "appcast"]
+}

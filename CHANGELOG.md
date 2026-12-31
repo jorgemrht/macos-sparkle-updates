@@ -18,11 +18,16 @@ Checked on 31 December 2026 against Sparkle 2.11.2 (source, headers, tools, docu
 - Sparkle's keys set as `INFOPLIST_KEY_…` build settings never reach the app, and Xcode gives no warning: they need a property list.
 - `syspolicy_check` before submitting to Apple and after stapling.
 - An eval for a release published on GitHub.
+- Plugins for Antigravity (`.antigravity-plugin/plugin.json`) and Grok Build (`plugin.json`, in the Agent Plugins open format).
 
 ### Fixed
 - `generate_appcast` options such as `--channel` and `--critical-update-version` apply only to items it creates. The skill now says that they do nothing to a version already in the appcast, and how to change one.
 - Gatekeeper is checked after notarizing and stapling. Before that, it rejects every Developer ID app.
 - In an app that runs from a read-only or translocated path, only scheduled checks stay silent: "Check for Updates…" does tell the person.
+- When Sparkle's releases page cannot be reached, the steps given to the user name 2.11.2 instead of leaving a placeholder.
+
+### Removed
+- The Cursor plugin manifest (`.cursor-plugin/plugin.json`). Cursor is now the Grok Build app, which reads `plugin.json`.
 
 ## 1.1.0
 

@@ -23,39 +23,19 @@ The skill takes your agent from "add a Check for Updates button" to a release yo
 
 ### Option A: Using skills.sh (recommended)
 
-Install the skill with a single command:
+One command installs the skill for Claude Code, Codex, Grok Build, and Antigravity:
 
 ```bash
-npx skills add jorgemrht/macos-sparkle-updates --skill macos-sparkle-updates
+npx skills add jorgemrht/macos-sparkle-updates --skill macos-sparkle-updates -a claude-code codex grok antigravity
 ```
 
-The installer asks which agents to install for (Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, and more) and whether to install for the current project or for your user with `-g`.
+Leave out `-a` to choose other agents, and add `-g` to install it for your user instead of the current project.
 
 Then use the skill in your agent, for example:
 
 > Use the macOS Sparkle Updates skill to add update checks to this app
 
-### Option B: ChatGPT & Codex
-
-Install for Codex with the skills CLI:
-
-```bash
-npx skills add jorgemrht/macos-sparkle-updates --skill macos-sparkle-updates -a codex -g
-```
-
-Then, in the Codex CLI or IDE extension, type `$macos-sparkle-updates` followed by your request, or pick it from `/skills`:
-
-> `$macos-sparkle-updates Prepare and validate a signed, notarized release and its appcast`
-
-You can also add this repository as a Codex plugin marketplace and install the plugin from it:
-
-```bash
-codex plugin marketplace add jorgemrht/macos-sparkle-updates
-```
-
-The plugin manifest is in `.codex-plugin/plugin.json`.
-
-### Option C: Claude Code Plugin
+### Option B: Claude Code Plugin
 
 #### Personal Usage
 
@@ -95,9 +75,51 @@ To offer the skill to everyone working in a repository, add this to the reposito
 
 When team members open the project, Claude Code prompts them to install it.
 
-### Option D: Cursor Plugin
+### Option C: Antigravity Plugin
 
-Clone this repository into `~/.cursor/plugins/local/macos-sparkle-updates`, then reload the window. The plugin manifest is in `.cursor-plugin/plugin.json`.
+```bash
+agy plugin install https://github.com/jorgemrht/macos-sparkle-updates
+```
+
+The plugin manifest is in `.antigravity-plugin/plugin.json`.
+
+### Option D: Grok Build Plugin
+
+In the terminal:
+
+```bash
+grok plugin install jorgemrht/macos-sparkle-updates --trust
+```
+
+Without `--trust`, Grok shows what it would install and stops.
+
+In the Grok Build app (formerly Cursor), clone this repository into the app's local plugins folder, which keeps its old name, then run **Developer: Reload Window**:
+
+```bash
+git clone https://github.com/jorgemrht/macos-sparkle-updates.git ~/.cursor/plugins/local/macos-sparkle-updates
+```
+
+The plugin manifest is `plugin.json`, in the [Agent Plugins](https://agent-plugins.org) open format.
+
+### Option E: ChatGPT & Codex
+
+Install for Codex with the skills CLI:
+
+```bash
+npx skills add jorgemrht/macos-sparkle-updates --skill macos-sparkle-updates -a codex -g
+```
+
+Then, in the Codex CLI or IDE extension, type `$macos-sparkle-updates` followed by your request, or pick it from `/skills`:
+
+> `$macos-sparkle-updates Prepare and validate a signed, notarized release and its appcast`
+
+You can also add this repository as a Codex plugin marketplace and install the plugin from it:
+
+```bash
+codex plugin marketplace add jorgemrht/macos-sparkle-updates
+```
+
+The plugin manifest is in `.codex-plugin/plugin.json`.
 
 **How to verify:** ask your agent to audit your app's update setup. It should start by inspecting the project and showing a preflight table of what it found and what is missing, before changing anything.
 
@@ -156,7 +178,7 @@ skills/macos-sparkle-updates/
     └── verify-release.swift     # Checks a release with the public key only, before and after publishing
 ```
 
-The plugin manifests for Claude Code, Codex, and Cursor live in `.claude-plugin/`, `.codex-plugin/`, and `.cursor-plugin/`, and the Codex marketplace in `.agents/plugins/marketplace.json`.
+The plugin manifests are in `.claude-plugin/` for Claude Code, `.antigravity-plugin/` for Antigravity, `plugin.json` for Grok Build, and `.codex-plugin/` for Codex, with its marketplace in `.agents/plugins/marketplace.json`.
 
 ## Contributing
 
