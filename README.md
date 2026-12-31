@@ -28,6 +28,7 @@ They work on their own or together, and each one covers a different part of the 
 | <img src="assets/skills/native-app-designer.png" width="44" alt=""> | **[Native App Designer](https://github.com/jorgemrht/native-app-designer)** | Designs the app: every screen and state, with native components, before any code |
 | <img src="assets/skills/apple-development.png" width="44" alt=""> | **[Apple Development](https://github.com/jorgemrht/jorgemrht-skills)** | Builds it: SwiftUI, concurrency, testing, accessibility, performance, and App Store review |
 | <img src="assets/skills/vapor-skills.png" width="44" alt=""> | **[Vapor Skills](https://github.com/jorgemrht/vapor-skills)** | Gives it a backend in Swift, with Vapor, PostgreSQL, and an API contract |
+| <img src="assets/skills/xcode-localizer.png" width="44" alt=""> | **[Xcode Localizer](https://github.com/jorgemrht/xcode-localizer)** | Translates it: String Catalogs in every language, a typed Swift API, and a report of each change |
 
 ## How to Use This Skill
 
