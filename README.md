@@ -19,6 +19,16 @@ The skill takes your agent from "add a Check for Updates button" to a release yo
 - Teams adding Sparkle 2 for the first time, or auditing an existing Sparkle 2 setup.
 - Anyone whose release process is a list of manual steps they always get slightly wrong: signing, notarizing, stapling, and building the appcast.
 
+## My other skills
+
+They work on their own or together, and each one covers a different part of the same app:
+
+| | Skill | What it does |
+|---|---|---|
+| <img src="assets/skills/native-app-designer.png" width="44" alt=""> | **[Native App Designer](https://github.com/jorgemrht/native-app-designer)** | Designs the app: every screen and state, with native components, before any code |
+| <img src="assets/skills/apple-development.png" width="44" alt=""> | **[Apple Development](https://github.com/jorgemrht/jorgemrht-skills)** | Builds it: SwiftUI, concurrency, testing, accessibility, performance, and App Store review |
+| <img src="assets/skills/vapor-skills.png" width="44" alt=""> | **[Vapor Skills](https://github.com/jorgemrht/vapor-skills)** | Gives it a backend in Swift, with Vapor, PostgreSQL, and an API contract |
+
 ## How to Use This Skill
 
 ### Option A: Using skills.sh (recommended)

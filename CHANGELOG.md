@@ -9,6 +9,7 @@ Checked on 31 December 2026 against Sparkle 2.11.2 (source, headers, tools, docu
 - `SKILL.md` is 30% shorter. Reminders, the update notification, and "Restart to Update" have their own reference, read only by the apps that need them.
 - The local test is now a script instead of a list of manual steps.
 - Disk images are made with `diskutil image create`: macOS 27 marks `hdiutil create` as deprecated.
+- New icon and banner, in the same style as the author's other skills, which the README now links.
 
 ### Added
 - `scripts/verify-release.swift` checks a release as an installed app would, with the public key only: size and EdDSA signature of the archive, deltas, and feed, versions, Apple signature, Team ID, notarization ticket, Gatekeeper, and that the older releases in the feed are still served. It runs on the files before uploading and on the public address afterwards.
